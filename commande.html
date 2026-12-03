@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passer une commande - Vite &amp; Gourmand</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Menu de navigation -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-bordeaux shadow-sm" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">Vite &amp; Gourmand</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" 
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="menus.html">Tous les menus</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="btn btn-light text-bordeaux fw-semibold ms-lg-2" href="connexion.html">Connexion</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <h1 class="text-center text-bordeaux fw-bold mb-2">Finaliser votre commande</h1>
+      <p class="text-center text-muted mb-5">Le tarif, la remise de 10 % et les frais de livraison se calculent automatiquement.</p>
+
+      <div class="row g-4">
+        <!-- Colonne gauche : Formulaire de commande -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm p-4 bg-white">
+            <form id="form-commande" novalidate>
+              
+              <!-- 1. Choix du menu et nombre de convives -->
+              <h2 class="h5 fw-bold text-bordeaux border-bottom pb-2 mb-3">1. Votre menu et vos convives</h2>
+              
+              <div class="mb-3">
+                <label for="select-menu" class="form-label fw-semibold">Menu choisi *</label>
+                <select id="select-menu" class="form-select" required>
+                  <!-- Rempli dynamiquement par js/commande.js -->
+                </select>
+                <div id="info-conditions-menu" class="form-text text-dark mt-2"></div>
+              </div>
+
+              <div class="mb-4">
+                <label for="nb-personnes" class="form-label fw-semibold">Nombre de personnes *</label>
+                <input type="number" id="nb-personnes" class="form-control" required>
+                <div id="aide-personnes" class="form-text"></div>
+              </div>
+
+              <!-- 2. Coordonnées et Livraison -->
+              <h2 class="h5 fw-bold text-bordeaux border-bottom pb-2 mb-3">2. Date, heure et lieu de livraison</h2>
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="client-nom" class="form-label fw-semibold">Nom &amp; Prénom *</label>
+                  <input type="text" id="client-nom" class="form-control" required value="Camille Dupont">
+                </div>
+                <div class="col-md-6">
+                  <label for="client-tel" class="form-label fw-semibold">Téléphone *</label>
+                  <input type="tel" id="client-tel" class="form-control" required value="06 12 34 56 78">
+                </div>
+                <div class="col-md-6">
+                  <label for="date-prestation" class="form-label fw-semibold">Date de l'événement *</label>
+                  <input type="date" id="date-prestation" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="heure-livraison" class="form-label fw-semibold">Heure de livraison souhaitée *</label>
+                  <input type="time" id="heure-livraison" class="form-control" required value="12:00">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="adresse-livraison" class="form-label fw-semibold">Adresse de livraison *</label>
+                <input type="text" id="adresse-livraison" class="form-control" required placeholder="Ex: 10 Place de la Bourse">
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="ville-livraison" class="form-label fw-semibold">Ville *</label>
+                  <input type="text" id="ville-livraison" class="form-control" required value="Bordeaux">
+                </div>
+                <div class="col-md-6" id="bloc-distance">
+                  <label for="distance-km" class="form-label fw-semibold">Distance depuis Bordeaux (en km)</label>
+                  <input type="number" id="distance-km" class="form-control" min="0" step="1" value="0">
+                  <div class="form-text">Gratuit sur Bordeaux. Hors Bordeaux : 5 € + 0,59 €/km.</div>
+                </div>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="pret-materiel">
+                <label class="form-check-label small" for="pret-materiel">
+                  Je souhaite bénéficier du <strong>prêt de matériel</strong> (sous réserve de restitution sous 10 jours ouvrés, caution de 600 € selon CGV).
+                </label>
+              </div>
+
+              <div id="alerte-commande" class="alert d-none" role="alert"></div>
+
+              <button type="submit" class="btn btn-bordeaux w-100 fw-bold py-2 fs-5">Confirmer ma commande</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Récapitulatif financier en temps réel -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm p-4 bg-white sticky-top" style="top: 20px;">
+            <h2 class="h5 fw-bold text-bordeaux border-bottom pb-2 mb-3">Récapitulatif du tarif</h2>
+            
+            <ul class="list-unstyled mb-3">
+              <li class="d-flex justify-content-between mb-2">
+                <span>Menu (<span id="recap-qte">0</span> pers. × <span id="recap-pu">0</span> €) :</span>
+                <strong id="recap-sous-total">0,00 €</strong>
+              </li>
+              <li id="ligne-remise" class="d-flex justify-content-between mb-2 text-success d-none">
+                <span>Remise quantité (-10 %) :</span>
+                <strong id="recap-remise">- 0,00 €</strong>
+              </li>
+              <li class="d-flex justify-content-between mb-2">
+                <span>Frais de livraison :</span>
+                <strong id="recap-livraison">0,00 €</strong>
+              </li>
+            </ul>
+
+            <hr>
+            <div class="d-flex justify-content-between align-items-center fs-5 fw-bold text-bordeaux">
+              <span>Total TTC à régler :</span>
+              <span id="recap-total">0,00 €</span>
+            </div>
+
+            <div class="alert alert-light border small mt-4 mb-0">
+              <strong>Rappel des avantages :</strong><br>
+              • <strong>-10 %</strong> appliqués automatiquement dès 5 personnes supplémentaires au-dessus du minimum.<br>
+              • Livraison offerte dans tout <strong>Bordeaux</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-dark text-light pt-5 pb-3 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5 text-warning fw-bold">Vite &amp; Gourmand</h3>
+          <p class="small text-secondary">Traiteur événementiel artisanal à Bordeaux.<br>Une cuisine généreuse par Julie &amp; José.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5 text-warning fw-bold">Nos horaires (7j/7)</h3>
+          <ul class="list-unstyled small">
+            <li>Lundi au Vendredi : 09h00 - 19h00</li>
+            <li>Samedi : 09h00 - 20h00</li>
+            <li>Dimanche : 10h00 - 16h00</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5 text-warning fw-bold">Informations légales</h3>
+          <ul class="list-unstyled small">
+            <li><a href="mentions-legales.html" class="text-light text-decoration-underline">Mentions légales</a></li>
+            <li><a href="cgv.html" class="text-light text-decoration-underline">Conditions Générales de Vente (CGV)</a></li>
+            <li><a href="contact.html" class="text-light text-decoration-underline">Nous contacter</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="text-center small text-secondary mb-0">&copy; 2026 Vite &amp; Gourmand - Bordeaux - Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/commande.js"></script>
+</body>
+</html>

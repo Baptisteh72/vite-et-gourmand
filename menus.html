@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tous nos menus - Vite &amp; Gourmand</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Menu de navigation -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-bordeaux shadow-sm" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">Vite &amp; Gourmand</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" 
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active fw-semibold" aria-current="page" href="menus.html">Tous les menus</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-light text-bordeaux fw-semibold ms-lg-2" href="connexion.html">Connexion</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <h1 class="text-center text-bordeaux fw-bold mb-2">Tous nos menus événementiels</h1>
+      <p class="text-center text-muted mb-5">
+        Filtrez nos créations selon votre budget, votre thème ou votre régime alimentaire. 
+        <span class="badge bg-warning text-dark">Bon plan : -10 % dès 5 personnes supplémentaires !</span>
+      </p>
+
+      <!-- Barre de filtres dynamiques -->
+      <section class="card border-0 shadow-sm p-4 mb-5 bg-white" aria-label="Filtres de recherche des menus">
+        <form id="form-filtres" class="row g-3 align-items-end">
+          <div class="col-md-3">
+            <label for="filtre-theme" class="form-label fw-semibold">Thème</label>
+            <select id="filtre-theme" class="form-select">
+              <option value="">Tous les thèmes</option>
+              <option value="Noël">Noël</option>
+              <option value="Pâques">Pâques</option>
+              <option value="Classique">Classique</option>
+              <option value="Événement">Événement</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label for="filtre-regime" class="form-label fw-semibold">Régime alimentaire</label>
+            <select id="filtre-regime" class="form-select">
+              <option value="">Tous les régimes</option>
+              <option value="Classique">Classique</option>
+              <option value="Végétarien">Végétarien</option>
+              <option value="Vegan">Vegan</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label for="filtre-prix-min" class="form-label fw-semibold">Prix min (€)</label>
+            <input type="number" id="filtre-prix-min" class="form-control" min="0" placeholder="Ex: 20">
+          </div>
+
+          <div class="col-md-2">
+            <label for="filtre-prix-max" class="form-label fw-semibold">Prix max (€)</label>
+            <input type="number" id="filtre-prix-max" class="form-control" min="0" placeholder="Ex: 50">
+          </div>
+
+          <div class="col-md-2">
+            <label for="filtre-personnes" class="form-label fw-semibold">Pers. min max</label>
+            <input type="number" id="filtre-personnes" class="form-control" min="1" placeholder="Ex: 6">
+          </div>
+
+          <div class="col-12 d-flex justify-content-between align-items-center mt-3">
+            <span id="compteur-menus" class="text-muted small fw-semibold"></span>
+            <button type="button" id="btn-reset" class="btn btn-outline-secondary btn-sm">Réinitialiser les filtres</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Grille dynamique des menus -->
+      <section aria-label="Liste des menus disponibles">
+        <div id="liste-menus" class="row g-4">
+          <!-- Généré dynamiquement par js/menus.js -->
+        </div>
+        <div id="aucun-resultat" class="alert alert-warning text-center d-none mt-4" role="alert">
+          Aucun menu ne correspond à vos critères de recherche. Essayez d'élargir vos filtres.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Détail d'un menu -->
+  <div class="modal fade" id="modalDetailMenu" tabindex="-1" aria-labelledby="modalTitreMenu" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-bordeaux text-white">
+          <h2 class="modal-title h5 fw-bold" id="modalTitreMenu">Détail du menu</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body" id="modalContenuMenu">
+          <!-- Rempli en JS au clic sur "Voir le détail" -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+          <a id="btn-commander-modal" href="commande.html" class="btn btn-bordeaux fw-bold">Commander ce menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="bg-dark text-light pt-5 pb-3 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5 text-warning fw-bold">Vite &amp; Gourmand</h3>
+          <p class="small text-secondary">
+            Traiteur événementiel artisanal à Bordeaux.<br>
+            Une cuisine généreuse par Julie &amp; José.
+          </p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5 text-warning fw-bold">Nos horaires (7j/7)</h3>
+          <ul class="list-unstyled small">
+            <li>Lundi au Vendredi : 09h00 - 19h00</li>
+            <li>Samedi : 09h00 - 20h00</li>
+            <li>Dimanche : 10h00 - 16h00</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5 text-warning fw-bold">Informations légales</h3>
+          <ul class="list-unstyled small">
+            <li><a href="mentions-legales.html" class="text-light text-decoration-underline">Mentions légales</a></li>
+            <li><a href="cgv.html" class="text-light text-decoration-underline">Conditions Générales de Vente (CGV)</a></li>
+            <li><a href="contact.html" class="text-light text-decoration-underline">Nous contacter</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="text-center small text-secondary mb-0">&copy; 2026 Vite &amp; Gourmand - Bordeaux - Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/menus.js"></script>
+</body>
+</html>
