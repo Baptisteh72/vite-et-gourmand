@@ -1,41 +1,64 @@
 <?php
-// config/mongodb.php
-// Gestionnaire de connexion NoSQL MongoDB Atlas pour les statistiques Administrateur
+// =========================================================================
+// CONFIGURATION & CONNEXION NOSQL (MONGODB ATLAS)
+// Fichier : config/mongodb.php
+// =========================================================================
 
 class MongoAnalytics {
+    
+    // ---------------------------------------------------------------------
+    // 1. PROPRIÉTÉS DE CONFIGURATION DE LA BASE DE DONNÉES
+    // ---------------------------------------------------------------------
     private string $uri;
     private string $dbName = "vite_et_gourmand_nosql";
     private string $collection = "statistiques_ventes";
-    private $manager = null;
+     private ?object $manager = null;
 
+    // ---------------------------------------------------------------------
+    // 2. CONSTRUCTEUR : INITIALISATION DE LA CONNEXION
+    // ---------------------------------------------------------------------
     public function __construct() {
-        // Récupère l'URI depuis l'environnement serveur (évite d'exposer les identifiants sur GitHub)
+        // Récupération sécurisée de l'URI via variable d'environnement
         $this->uri = getenv('MONGODB_URI') ?: "mongodb+srv://VOTRE_USER:VOTRE_MDP@cluster0.mongodb.net/";
 
-        if (extension_loaded('mongodb') && class_exists('\MongoDB\Driver\Manager')) {
+        // Chargement dynamique de la classe Manager (évite les alertes VSC en local)
+        $managerClass = '\MongoDB\Driver\Manager';
+
+        if (extension_loaded('mongodb') && class_exists($managerClass)) {
             try {
-                $this->manager = new \MongoDB\Driver\Manager($this->uri);
+                $this->manager = new $managerClass($this->uri);
             } catch (\Throwable $e) {
                 $this->manager = null;
             }
         }
     }
 
+    // ---------------------------------------------------------------------
+    // 3. ÉCRITURE : ENREGISTREMENT D'UNE NOUVELLE VENTE
+    // ---------------------------------------------------------------------
     public function enregistrerVente(array $document): void {
         if ($this->manager !== null) {
             try {
-                $bulk = new \MongoDB\Driver\BulkWrite();
+                // Préparation de l'opération d'insertion (BulkWrite)
+                $bulkClass = '\MongoDB\Driver\BulkWrite';
+                $bulk = new $bulkClass();
                 $bulk->insert($document);
+
+                // Exécution de l'insertion dans la collection MongoDB
                 $this->manager->executeBulkWrite("{$this->dbName}.{$this->collection}", $bulk);
             } catch (\Throwable $e) {
-                // Échec silencieux si le cluster Atlas est inaccessible
+                // Échec silencieux pour ne pas bloquer la commande client si Atlas est hors ligne
             }
         }
     }
 
+    // ---------------------------------------------------------------------
+    // 4. LECTURE & AGRÉGATION : STATISTIQUES DU TABLEAU DE BORD ADMIN
+    // ---------------------------------------------------------------------
     public function getStatistiquesParMenu(?string $dateDebut = null, ?string $dateFin = null): array {
         if ($this->manager !== null) {
             try {
+                // --- A. Filtrage optionnel par plage de dates ($match) ---
                 $match = [];
                 if (!empty($dateDebut)) {
                     $match['date_prestation']['$gte'] = $dateDebut;
@@ -44,10 +67,13 @@ class MongoAnalytics {
                     $match['date_prestation']['$lte'] = $dateFin;
                 }
 
+                // --- B. Construction du pipeline d'agrégation ---
                 $pipeline = [];
                 if (!empty($match)) {
                     $pipeline[] = ['$match' => $match];
                 }
+
+                // Regroupement par titre de menu ($group) : calcul du volume et du CA
                 $pipeline[] = [
                     '$group' => [
                         '_id' => '$menu_titre',
@@ -56,13 +82,17 @@ class MongoAnalytics {
                     ]
                 ];
 
-                $command = new \MongoDB\Driver\Command([
+                // --- C. Exécution de la commande d'agrégation ---
+                $commandClass = '\MongoDB\Driver\Command';
+                $command = new $commandClass([
                     'aggregate' => $this->collection,
                     'pipeline' => $pipeline,
                     'cursor' => new \stdClass(),
                 ]);
 
                 $cursor = $this->manager->executeCommand($this->dbName, $command);
+
+                // --- D. Formatage des résultats pour l'affichage HTML ---
                 $resultats = [];
                 foreach ($cursor as $doc) {
                     $resultats[] = [
@@ -72,6 +102,7 @@ class MongoAnalytics {
                     ];
                 }
                 return $resultats;
+
             } catch (\Throwable $e) {
                 return [];
             }
