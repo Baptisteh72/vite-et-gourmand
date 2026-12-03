@@ -1,8 +1,8 @@
 <?php
+// 1. Connexion BDD et vérification que le client est connecté
 require_once 'config/database.php';
 session_start();
 
-// Règle ECF : Obligation d'être connecté pour passer commande
 if (!isset($_SESSION['utilisateur'])) {
     header('Location: connexion.php');
     exit;
@@ -12,7 +12,7 @@ $pageTitle = "Passer une commande - Vite & Gourmand";
 $extraScript = "js/commande.js";
 $user = $_SESSION['utilisateur'];
 
-// Récupération des menus disponibles en stock depuis MySQL
+// 2. Récupération des menus en stock depuis MySQL
 $stmtMenus = $pdo->query("SELECT * FROM menu WHERE quantite_restante > 0 ORDER BY menu_id ASC");
 $menusDisponibles = $stmtMenus->fetchAll();
 
@@ -28,6 +28,7 @@ foreach ($menusDisponibles as $m) {
     ];
 }
 
+// 3. Validation et enregistrement de la commande en base
 $erreur = "";
 $succes = "";
 
@@ -107,6 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 require_once 'includes/header.php';
 ?>
+<!-- 4. Formulaire de commande et récapitulatif -->
 <main class="flex-grow-1 py-5">
   <div class="container">
     <h1 class="text-center text-bordeaux fw-bold mb-2">Finaliser votre commande</h1>
@@ -130,7 +132,14 @@ require_once 'includes/header.php';
 
             <div class="mb-3">
               <label for="select-menu" class="form-label fw-semibold">Menu choisi *</label>
-              <select id="select-menu" name="menu_id" class="form-select" required></select>
+              <select id="select-menu" name="menu_id" class="form-select" required>
+                <?php $menuUrl = (int)($_GET['menu'] ?? 0); ?>
+                <?php foreach ($menusDisponibles as $m): ?>
+                  <option value="<?= (int)$m['menu_id'] ?>" <?= $menuUrl === (int)$m['menu_id'] ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($m['titre']) ?> — <?= number_format($m['prix_par_personne'], 2, ',', ' ') ?> €/pers. (Min. <?= (int)$m['nombre_personne_minimum'] ?> pers.)
+                  </option>
+                <?php endforeach; ?>
+              </select>
               <div id="info-conditions-menu" class="form-text text-dark mt-2"></div>
             </div>
 
@@ -219,6 +228,7 @@ require_once 'includes/header.php';
   </div>
 </main>
 
+<!-- 5. Transmission des menus MySQL au JavaScript -->
 <script>
   const catalogueMenus = <?= json_encode($menusPourJs, JSON_UNESCAPED_UNICODE) ?>;
 </script>
