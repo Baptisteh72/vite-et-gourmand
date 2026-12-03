@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration - Vite &amp; Gourmand</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-bordeaux shadow-sm" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="index.html">Vite &amp; Gourmand <span class="badge bg-warning text-dark fs-6">Admin</span></a>
+        <div class="ms-auto d-flex gap-2 align-items-center">
+          <span class="text-light small d-none d-md-inline">Connecté : <strong>José (Administrateur)</strong></span>
+          <a class="btn btn-light text-bordeaux btn-sm fw-semibold" href="index.html">Déconnexion</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <h1 class="h2 text-bordeaux fw-bold mb-4">Espace Administrateur</h1>
+
+      <!-- 1. Statistiques & Chiffre d'affaires (Données NoSQL MongoDB) -->
+      <section class="card border-0 shadow-sm p-4 bg-white mb-5" aria-labelledby="titre-stats-admin">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <h2 id="titre-stats-admin" class="h5 fw-bold text-bordeaux mb-0">Statistiques &amp; Chiffre d'Affaires (Base NoSQL)</h2>
+          <select id="filtre-ca-menu" class="form-select w-auto">
+            <option value="tous">Tous les menus</option>
+            <option value="Menu Féerie de Noël">Menu Féerie de Noël</option>
+            <option value="Menu Printemps de Pâques">Menu Printemps de Pâques</option>
+            <option value="Menu Jardin Bordelais">Menu Jardin Bordelais</option>
+            <option value="Menu Réception 100% Végétal">Menu Réception 100% Végétal</option>
+          </select>
+        </div>
+
+        <div class="row g-3 mb-4 text-center">
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded border">
+              <span class="text-muted small d-block">Total des commandes</span>
+              <strong id="stat-nb-commandes" class="fs-3 text-bordeaux">0</strong>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-light rounded border">
+              <span class="text-muted small d-block">Chiffre d'affaires cumulé</span>
+              <strong id="stat-ca-total" class="fs-3 text-success">0,00 €</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graphique comparatif en barres Bootstrap -->
+        <h3 class="h6 fw-bold text-muted mb-3">Comparatif du nombre de commandes par menu :</h3>
+        <div id="graphique-menus">
+          <!-- Rempli par js/espaces.js -->
+        </div>
+      </section>
+
+      <!-- 2. Gestion des comptes Employés -->
+      <section class="card border-0 shadow-sm p-4 bg-white" aria-labelledby="titre-comptes-employes">
+        <h2 id="titre-comptes-employes" class="h5 fw-bold text-bordeaux mb-3">Gestion des comptes Employés</h2>
+        
+        <form id="form-ajout-employe" class="row g-2 mb-4">
+          <div class="col-md-5">
+            <input type="email" id="nouvel-employe-email" class="form-control" required placeholder="E-mail professionnel de l'employé">
+          </div>
+          <div class="col-md-4">
+            <input type="password" id="nouvel-employe-mdp" class="form-control" required placeholder="Mot de passe provisoire">
+          </div>
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-bordeaux w-100 fw-semibold">Créer le compte</button>
+          </div>
+        </form>
+
+        <ul id="liste-employes" class="list-group">
+          <!-- Rempli par js/espaces.js -->
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-light py-3 mt-auto text-center small">
+    &copy; 2026 Vite &amp; Gourmand - Administration
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/espaces.js"></script>
+</body>
+</html>
