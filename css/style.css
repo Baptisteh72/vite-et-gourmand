@@ -1,0 +1,40 @@
+/* Charte graphique sobre et contrastée (conforme RGAA) */
+:root {
+  --couleur-principale: #7A1C1C; /* Bordeaux profond */
+  --couleur-secondaire: #D4AF37; /* Doré gastronomie */
+  --fond-clair: #FAF8F5;
+}
+
+body {
+  background-color: var(--fond-clair);
+  color: #212529;
+}
+
+.bg-bordeaux {
+  background-color: var(--couleur-principale) !important;
+}
+
+.text-bordeaux {
+  color: var(--couleur-principale) !important;
+}
+
+.btn-bordeaux {
+  background-color: var(--couleur-principale);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-bordeaux:hover,
+.btn-bordeaux:focus {
+  background-color: #5a1313;
+  color: #ffffff;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #3b0d0d 0%, var(--couleur-principale) 100%);
+  color: #ffffff;
+}
+
+.hero-text {
+  max-width: 720px;
+}
