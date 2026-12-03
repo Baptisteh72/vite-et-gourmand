@@ -8,9 +8,9 @@ INSERT INTO role (role_id, libelle) VALUES
 
 -- 2. Comptes utilisateurs de test (Mot de passe pour tous : MotDePasse123!)
 INSERT INTO utilisateur (utilisateur_id, email, password, nom, prenom, telephone, adresse_postale, ville, role_id) VALUES
-(1, 'jose.admin@vite-et-gourmand.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Gourmand', 'José', '0556000001', '24 Cours de l Intendance', 'Bordeaux', 1),
-(2, 'claire.employe@vite-et-gourmand.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Martin', 'Claire', '0556000002', '24 Cours de l Intendance', 'Bordeaux', 2),
-(3, 'camille.client@exemple.fr', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Dupont', 'Camille', '0612345678', '10 Place de la Bourse', 'Bordeaux', 3);
+(1, 'jose.admin@vite-et-gourmand.fr', '$2y$10$PupgoxxsrdIelfdzl1eZZu6sMiYSJIAqDFyZrZNwsFP/Qyt7AbP6q/.og/at2.uheWG/igi', 'Gourmand', 'José', '0556000001', '24 Cours de l Intendance', 'Bordeaux', 1),
+(2, 'claire.employe@vite-et-gourmand.fr', '$2y$10$PupgoxxsrdIelfdzl1eZZu6sMiYSJIAqDFyZrZNwsFP/Qyt7AbP6q/.og/at2.uheWG/igi', 'Martin', 'Claire', '0556000002', '24 Cours de l Intendance', 'Bordeaux', 2),
+(3, 'camille.client@exemple.fr', '$2y$10$PupgoxxsrdIelfdzl1eZZu6sMiYSJIAqDFyZrZNwsFP/Qyt7AbP6q/.og/at2.uheWG/igi', 'Dupont', 'Camille', '0612345678', '10 Place de la Bourse', 'Bordeaux', 3);
 
 -- 3. Horaires d'ouverture (7j/7 comme exigé)
 INSERT INTO horaire (jour, heure_ouverture, heure_fermeture) VALUES

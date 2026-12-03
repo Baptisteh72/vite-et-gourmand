@@ -1,74 +1,4 @@
-// Jeu de données initial (sera ensuite alimenté par l'API / base de données SQL)
-const menusData = [
-  {
-    id: 1,
-    titre: "Menu Féerie de Noël",
-    description: "Un repas festif traditionnel élaboré avec des produits du Sud-Ouest pour vos réveillons.",
-    theme: "Noël",
-    regime: "Classique",
-    personnesMin: 6,
-    prixParPersonne: 45,
-    stock: 12,
-    conditions: "Commande obligatoire au moins 7 jours avant la date de prestation. Conservation au frais entre 0°C et 4°C.",
-    plats: {
-      entree: "Foie gras de canard mi-cuit maison et chutney de figues",
-      plat: "Chapon fermier rôti aux marrons et gratin dauphinois",
-      dessert: "Bûche glacée chocolat noir et éclats de noisettes"
-    },
-    allergenes: ["Gluten", "Lait", "Fruits à coque", "Sulfites"]
-  },
-  {
-    id: 2,
-    titre: "Menu Printemps de Pâques",
-    description: "Célébrez Pâques en famille autour d'un menu printanier raffiné et généreux.",
-    theme: "Pâques",
-    regime: "Classique",
-    personnesMin: 4,
-    prixParPersonne: 38,
-    stock: 8,
-    conditions: "Commande au moins 5 jours à l'avance. Plats livrés prêts à réchauffer.",
-    plats: {
-      entree: "Asperges blanches du Blayais et sauce mousseline",
-      plat: "Gigot d'agneau de Pauillac confit au romarin et pommes grenailles",
-      dessert: "Nid de Pâques praliné et chocolat au lait"
-    },
-    allergenes: ["Œufs", "Lait", "Gluten", "Fruits à coque"]
-  },
-  {
-    id: 3,
-    titre: "Menu Jardin Bordelais (Végétarien)",
-    description: "Une déclinaison gourmande et colorée mettant à l'honneur les légumes de saison de Gironde.",
-    theme: "Classique",
-    regime: "Végétarien",
-    personnesMin: 4,
-    prixParPersonne: 29,
-    stock: 15,
-    conditions: "Commande au moins 48h à l'avance. À conserver au réfrigérateur avant réchauffage.",
-    plats: {
-      entree: "Velouté de butternut rôti, éclats de châtaignes et crème fraîche",
-      plat: "Risotto crémeux aux cèpes de Bordeaux et copeaux de parmesan",
-      dessert: "Tarte fine aux pommes caramélisées et vanille Bourbon"
-    },
-    allergenes: ["Lait", "Gluten", "Fruits à coque"]
-  },
-  {
-    id: 4,
-    titre: "Menu Réception 100% Végétal",
-    description: "Un menu 100% vegan créatif et savoureux pour vos événements privés ou professionnels.",
-    theme: "Événement",
-    regime: "Vegan",
-    personnesMin: 8,
-    prixParPersonne: 32,
-    stock: 10,
-    conditions: "Commande au moins 72h à l'avance. Emballages biodégradables inclus.",
-    plats: {
-      entree: "Tartare d'avocat, mangue fraîche et graines de sésame grillées",
-      plat: "Wellington de lentilles corail, champignons et jus corsé aux herbes",
-      dessert: "Mousse au chocolat noir 70% et framboises fraîches"
-    },
-    allergenes: ["Sésame", "Gluten"]
-  }
-];
+
 
 const conteneurMenus = document.getElementById("liste-menus");
 const messageAucunResultat = document.getElementById("aucun-resultat");
@@ -166,7 +96,7 @@ function ouvrirDetailMenu(idMenu) {
     </p>
   `;
 
-  document.getElementById("btn-commander-modal").href = `commande.html?menu=${menu.id}`;
+  document.getElementById("btn-commander-modal").href = `commande.php?menu=${menu.id}`;
 
   const modal = new bootstrap.Modal(document.getElementById("modalDetailMenu"));
   modal.show();
