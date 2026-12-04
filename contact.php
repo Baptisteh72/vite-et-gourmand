@@ -1,4 +1,5 @@
 <?php
+require_once 'config/mailer.php';
 $pageTitle = "Contact - Vite & Gourmand";
 $succes = "";
 $erreur = "";
@@ -11,6 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || empty($titre) || empty($description)) {
         $erreur = "Veuillez remplir tous les champs obligatoires avec une adresse e-mail valide.";
     } else {
+      envoyerEmailNotification(
+    "contact@vite-et-gourmand-bordeaux.fr",
+    "[Formulaire Contact] $titre",
+    "Nouveau message reçu depuis le site Vite & Gourmand :\n\nExpéditeur : $email\nSujet : $titre\n\nMessage :\n$description"
+);
         $succes = "Votre message a bien été transmis à l'équipe Vite & Gourmand ! Nous vous répondrons sous 24h.";
     }
 }

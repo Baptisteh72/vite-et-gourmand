@@ -147,3 +147,12 @@ CREATE TABLE horaire (
     heure_ouverture VARCHAR(10) NOT NULL,
     heure_fermeture VARCHAR(10) NOT NULL
 ) ENGINE=InnoDB;
+
+-- 13. Table de suivi chronologique des statuts d'une commande
+CREATE TABLE commande_historique (
+    historique_id INT AUTO_INCREMENT PRIMARY KEY,
+    numero_commande INT NOT NULL,
+    statut VARCHAR(60) NOT NULL,
+    date_modification DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_hist_commande FOREIGN KEY (numero_commande) REFERENCES commande(numero_commande) ON DELETE CASCADE
+) ENGINE=InnoDB;

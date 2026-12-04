@@ -53,6 +53,22 @@ class MongoAnalytics {
     }
 
     // ---------------------------------------------------------------------
+    // 3. ÉCRITURE : SUPPRESSION D'UNE VENTE (ex: commande annulée)
+    // ---------------------------------------------------------------------
+      public function supprimerVente(int $numeroCommande): void {
+        if ($this->manager !== null) {
+            try {
+                $bulkClass = '\MongoDB\Driver\BulkWrite';
+                $bulk = new $bulkClass();
+                $bulk->delete(['numero_commande' => $numeroCommande]);
+                $this->manager->executeBulkWrite("{$this->dbName}.{$this->collection}", $bulk);
+            } catch (\Throwable $e) {
+                // Échec silencieux
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------
     // 4. LECTURE & AGRÉGATION : STATISTIQUES DU TABLEAU DE BORD ADMIN
     // ---------------------------------------------------------------------
     public function getStatistiquesParMenu(?string $dateDebut = null, ?string $dateFin = null): array {

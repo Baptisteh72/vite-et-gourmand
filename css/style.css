@@ -1,40 +1,276 @@
-/* Charte graphique sobre et contrastée (conforme RGAA) */
+
+/* =========================================================================
+   1. CHARTE GRAPHIQUE SOBRE ET CONTRASTÉE (CONFORME RGAA)
+   ========================================================================= */
 :root {
-  --couleur-principale: #7A1C1C; /* Bordeaux profond */
-  --couleur-secondaire: #D4AF37; /* Doré gastronomie */
+  --couleur-principale: #7A1C1C;
+  --couleur-principale-hover: #5a1313;
+  --couleur-secondaire: #D4AF37;
   --fond-clair: #FAF8F5;
+  --texte-principal: #212529;
 }
 
 body {
   background-color: var(--fond-clair);
-  color: #212529;
+  color: var(--texte-principal);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
 }
 
+h1, h2, h3, .h1, .h2, .h3, .navbar-brand, .modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+}
+
+/* =========================================================================
+   2. COULEURS PRINCIPALES (HEADER, FOOTER & TEXTES BORDEAUX)
+   ========================================================================= */
 .bg-bordeaux {
   background-color: var(--couleur-principale) !important;
+  color: #ffffff !important;
 }
 
 .text-bordeaux {
   color: var(--couleur-principale) !important;
 }
 
-.btn-bordeaux {
-  background-color: var(--couleur-principale);
-  color: #ffffff;
-  border: none;
-}
-
-.btn-bordeaux:hover,
-.btn-bordeaux:focus {
-  background-color: #5a1313;
-  color: #ffffff;
-}
-
+/* =========================================================================
+   3. BANNIÈRE HERO : VIGNOBLE NATUREL + CADRE GASTRONOMIE DU TERROIR
+   ========================================================================= */
 .hero-banner {
-  background: linear-gradient(135deg, #3b0d0d 0%, var(--couleur-principale) 100%);
+  position: relative;
+  overflow: hidden;
   color: #ffffff;
+  /* Voile sombre neutre (anthracite léger) pour éviter l'effet trop rougeâtre */
+  background: 
+    linear-gradient(135deg, rgba(18, 20, 18, 0.65) 0%, rgba(32, 24, 20, 0.50) 100%),
+    url('../img/vigne.jpg') center/cover no-repeat;
+  border-bottom: 4px solid var(--couleur-secondaire);
+}
+
+/* Ombre douce derrière les textes pour garantir une lecture parfaite (RGAA) */
+.hero-banner h1,
+.hero-banner p {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-subtitle {
+  color: #F3E5AB;
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.5px;
 }
 
 .hero-text {
-  max-width: 720px;
+  max-width: 620px;
+}
+
+/* Cadre esthétique double bordure dorée autour du plat du terroir */
+.cadre-terroir {
+  position: relative;
+  max-width: 440px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 2px solid var(--couleur-secondaire);
+  border-radius: 16px;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s ease;
+}
+
+.cadre-terroir:hover {
+  transform: translateY(-4px);
+}
+
+.cadre-terroir img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Étiquette bordeaux et or superposée en bas du cadre */
+.badge-terroir {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--couleur-principale);
+  color: #ffffff;
+  border: 1.5px solid var(--couleur-secondaire);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================================
+   4. BOUTONS PRESTIGE TRAITEUR (REFLET DORÉ + FOCUS RGAA)
+   ========================================================================= */
+.btn-bordeaux {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--couleur-principale) 0%, #5a1313 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 6px;
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(122, 28, 28, 0.22);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1;
+}
+
+.btn-bordeaux::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.35), transparent);
+  transition: left 0.55s ease;
+  z-index: -1;
+}
+
+.btn-bordeaux:hover::before {
+  left: 100%;
+}
+
+.btn-bordeaux:hover,
+.btn-bordeaux:focus-visible {
+  background: linear-gradient(135deg, #5a1313 0%, #3b0d0d 100%);
+  border-color: var(--couleur-secondaire);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(122, 28, 28, 0.35);
+}
+
+.btn-bordeaux:focus-visible {
+  outline: 3px solid var(--couleur-secondaire);
+  outline-offset: 2px;
+}
+
+/* =========================================================================
+   5. CARTES, FORMULAIRES & MODALE
+   ========================================================================= */
+#liste-menus .card,
+.card {
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#liste-menus .card {
+  border-top: 4px solid var(--couleur-principale) !important;
+}
+
+#liste-menus .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--couleur-principale);
+  box-shadow: 0 0 0 0.25rem rgba(122, 28, 28, 0.15);
+}
+
+.modal-header {
+  background-color: var(--couleur-principale);
+  color: #ffffff;
+  border-bottom: 3px solid var(--couleur-secondaire);
+}
+
+.modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* =========================================================================
+   6. ANIMATIONS DES VERRES DE VIN ROUGE & ÉMOJIS GASTRONOMIQUES
+   ========================================================================= */
+.verres-rouge-anim {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  animation: trinqueDoux 3s ease-in-out infinite;
+}
+
+@keyframes trinqueDoux {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+.emoji-flottant {
+  display: inline-block;
+  animation: flotteDoux 3s ease-in-out infinite;
+}
+
+@keyframes flotteDoux {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+.emoji-scintille {
+  display: inline-block;
+  animation: scintilleDoux 2.5s ease-in-out infinite;
+}
+
+@keyframes scintilleDoux {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.85; }
+}
+
+/* =========================================================================
+   7. ACCESSIBILITÉ RGAA : RESPECT DES PRÉFÉRENCES DE RÉDUCTION DE MOUVEMENT
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .verres-rouge-anim,
+  .emoji-flottant,
+  .emoji-scintille,
+  .btn-bordeaux::before,
+  .cadre-terroir {
+    animation: none !important;
+    transition: none !important;
+  }
+}/* =========================================================================
+   CARTE AVIS CLIENTS PRESTIGE
+   ========================================================================= */
+.carte-avis {
+  background-color: #ffffff;
+  border-left: 5px solid var(--couleur-secondaire) !important;
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carte-avis:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(122, 28, 28, 0.1) !important;
+}
+
+.avatar-client {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--couleur-principale) 0%, #5a1313 100%);
+  color: #ffffff;
+  border: 2px solid var(--couleur-secondaire);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.blockquote-avis {
+  background-color: var(--fond-clair);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid rgba(122, 28, 28, 0.25);
+  font-size: 0.96rem;
+  line-height: 1.55;
 }
