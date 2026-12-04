@@ -18,10 +18,10 @@ require_once 'includes/header.php';
         <strong>SIRET :</strong> 123 456 789 00012 — RCS Bordeaux
       </p>
 
-      <h2 class="h5 fw-bold text-bordeaux mt-4">2. Hébergement</h2>
-      <p>
-        Le site est hébergé sur une plateforme cloud sécurisée en conformité avec la réglementation européenne sur la protection des données.
-      </p>
+     <h2 class="h5 fw-bold text-bordeaux mt-4">2. Hébergement</h2>
+<p>
+  Le site est hébergé par la société <strong>Alwaysdata SARL</strong>, située au 91 rue du Faubourg Saint-Honoré, 75008 Paris, France (https://alwaysdata.com).
+</p>
 
       <h2 class="h5 fw-bold text-bordeaux mt-4">3. Protection des données personnelles (RGPD)</h2>
       <p>

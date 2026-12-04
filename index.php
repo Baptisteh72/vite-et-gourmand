@@ -131,38 +131,59 @@ require_once 'includes/header.php';
   <!-- =====================================================================
        3. MISE EN AVANT DU PROFESSIONNALISME DE L'ÉQUIPE
        ===================================================================== -->
-  <section class="py-5 bg-white" aria-labelledby="titre-equipe">
+  <section class="py-5 bg-light" aria-labelledby="titre-presentation">
     <div class="container">
-      <h2 id="titre-equipe" class="text-center text-bordeaux fw-bold mb-5">Le savoir-faire de notre équipe</h2>
+      <div class="text-center mb-5">
+        <span class="badge bg-bordeaux px-3 py-2 mb-2">Notre engagement</span>
+        <h2 id="titre-presentation" class="text-bordeaux fw-bold mb-2">Le savoir-faire de notre équipe</h2>
+        <p class="text-muted">Une cuisine artisanale bordelaise alliant tradition, transparence et sens du service.</p>
+      </div>
+
       <div class="row g-4">
+        <!-- Carte 1 : 25 ans d'expérience -->
         <div class="col-md-4">
-          <div class="card h-100 border-0 shadow-sm p-3">
-            <div class="card-body">
-              <h3 class="h5 fw-bold text-bordeaux"><span class="emoji-flottant">👨‍🍳</span> 25 ans d'expérience</h3>
-              <p class="card-text text-muted">Julie et José mettent leur passion et leur rigueur culinaire au service de vos réceptions bordelaises depuis 25 ans.</p>
+          <article class="card carte-savoir-faire h-100 border-0 shadow-sm overflow-hidden">
+            <div class="cadre-photo-savoir-faire">
+             <img src="img/savoir-faire.jpg" alt="Chef cuisinier dressant un plat gastronomique avec précision">
+              <span class="pastille-icone" aria-hidden="true">👨‍🍳</span>
             </div>
-          </div>
+            <div class="card-body p-4 text-center">
+              <h3 class="h5 fw-bold text-bordeaux mb-3">25 ans d'expérience</h3>
+              <p class="text-muted mb-0">Julie et José mettent leur passion au service de vos réceptions depuis 25 ans.</p>
+            </div>
+          </article>
         </div>
+
+        <!-- Carte 2 : Cuisine inclusive & transparente -->
         <div class="col-md-4">
-          <div class="card h-100 border-0 shadow-sm p-3">
-            <div class="card-body">
-              <h3 class="h5 fw-bold text-bordeaux"><span class="emoji-flottant">🌿</span> Cuisine inclusive &amp; transparente</h3>
-              <p class="card-text text-muted">Menus classiques, végétariens ou vegans élaborés avec des produits frais et une indication claire de tous les allergènes.</p>
+          <article class="card carte-savoir-faire h-100 border-0 shadow-sm overflow-hidden">
+            <div class="cadre-photo-savoir-faire">
+              <img src="img/cuisine-inclusive.jpg" alt="Préparation de légumes et d'herbes fraîches sur planche en bois">
+              <span class="pastille-icone" aria-hidden="true">🌿</span>
             </div>
-          </div>
+            <div class="card-body p-4 text-center">
+              <h3 class="h5 fw-bold text-bordeaux mb-3">Cuisine inclusive &amp; transparente</h3>
+              <p class="text-muted mb-0">Menus variés élaborés avec des produits frais et indication claire des allergènes.</p>
+            </div>
+          </article>
         </div>
+
+        <!-- Carte 3 : Livraison & matériel -->
         <div class="col-md-4">
-          <div class="card h-100 border-0 shadow-sm p-3">
-            <div class="card-body">
-              <h3 class="h5 fw-bold text-bordeaux"><span class="emoji-flottant">🍽️</span> Livraison &amp; matériel</h3>
-              <p class="card-text text-muted">Livraison ponctuelle à Bordeaux et en Gironde, avec possibilité de mise à disposition de matériel pour vos grands événements.</p>
+          <article class="card carte-savoir-faire h-100 border-0 shadow-sm overflow-hidden">
+            <div class="cadre-photo-savoir-faire">
+              <img src="img/livraison-materiel.jpg" alt="Buffet traiteur et matériel professionnel de réception">
+              <span class="pastille-icone" aria-hidden="true">🍽️</span>
             </div>
-          </div>
+            <div class="card-body p-4 text-center">
+              <h3 class="h5 fw-bold text-bordeaux mb-3">Livraison &amp; matériel</h3>
+              <p class="text-muted mb-0">Livraison ponctuelle à Bordeaux et mise à disposition de matériel.</p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </section>
-
   <!-- =====================================================================
        4. AVIS CLIENTS VALIDÉS (DESIGN PRESTIGE & ACCESSIBLE RGAA)
        ===================================================================== -->
