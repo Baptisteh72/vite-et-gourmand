@@ -1,8 +1,13 @@
 <?php
-// 1. Connexion BDD et vérification que le client est connecté
+// =========================================================================
+// 1. VÉRIFICATION DE SESSION & CHARGEMENT DES CONFIGURATIONS
+// =========================================================================
 require_once 'config/database.php';
-session_start();
+require_once 'config/mongodb.php';
+require_once 'config/security.php';
+require_once 'config/mailer.php';
 
+// Redirige vers la connexion si le visiteur n'est pas authentifié
 if (!isset($_SESSION['utilisateur'])) {
     header('Location: connexion.php');
     exit;
@@ -12,7 +17,9 @@ $pageTitle = "Passer une commande - Vite & Gourmand";
 $extraScript = "js/commande.js";
 $user = $_SESSION['utilisateur'];
 
-// 2. Récupération des menus en stock depuis MySQL
+// =========================================================================
+// 2. RÉCUPÉRATION DES MENUS EN STOCK POUR LE FORMULAIRE & LE JAVASCRIPT
+// =========================================================================
 $stmtMenus = $pdo->query("SELECT * FROM menu WHERE quantite_restante > 0 ORDER BY menu_id ASC");
 $menusDisponibles = $stmtMenus->fetchAll();
 
@@ -28,11 +35,15 @@ foreach ($menusDisponibles as $m) {
     ];
 }
 
-// 3. Validation et enregistrement de la commande en base
+// =========================================================================
+// 3. TRAITEMENT DE LA COMMANDE (MÉTHODE POST + TRANSACTION SQL + NOSQL)
+// =========================================================================
 $erreur = "";
 $succes = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifierCsrfToken();
+
     $menuId = (int)($_POST['menu_id'] ?? 0);
     $nbPersonnes = (int)($_POST['nb_personnes'] ?? 0);
     $datePrestation = $_POST['date_prestation'] ?? '';
@@ -55,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (empty($datePrestation) || empty($heureLivraison) || empty($adresseLivraison) || empty($villeLivraison)) {
         $erreur = "Veuillez remplir tous les champs de date et d'adresse de livraison.";
     } else {
+        // Calcul métier côté serveur (ne jamais faire confiance uniquement au JS)
         $sousTotal = $nbPersonnes * (float)$menuChoisi['prix_par_personne'];
         $remiseAppliquee = ($nbPersonnes >= ($menuChoisi['nombre_personne_minimum'] + 5)) ? 1 : 0;
         $prixMenuTotal = $remiseAppliquee ? ($sousTotal * 0.90) : $sousTotal;
@@ -66,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $prixLivraison = 5 + ($distanceKm * 0.59);
         }
 
+        // Transaction SQL : garantit que la commande et la baisse du stock réussissent ensemble
         $pdo->beginTransaction();
         try {
             $stmtInsert = $pdo->prepare("
@@ -94,11 +107,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'menu_id' => $menuId
             ]);
 
+            $nouveauNumCommande = (int)$pdo->lastInsertId();
+
             $stmtStock = $pdo->prepare("UPDATE menu SET quantite_restante = quantite_restante - 1 WHERE menu_id = :id");
             $stmtStock->execute(['id' => $menuId]);
 
             $pdo->commit();
-            $succes = "Votre commande a bien été enregistrée ! Retrouvez son suivi dans votre espace personnel.";
+
+            // Enregistrement analytique dans MongoDB pour le tableau de bord de José
+            $mongo = new MongoAnalytics();
+            $mongo->enregistrerVente([
+                'numero_commande' => $nouveauNumCommande,
+                'menu_id' => $menuId,
+                'menu_titre' => $menuChoisi['titre'],
+                'date_prestation' => $datePrestation,
+                'nombre_personne' => $nbPersonnes,
+                'chiffre_affaires' => round($prixMenuTotal + $prixLivraison, 2),
+                'ville' => $villeLivraison
+            ]);
+            $totalTtcMail = number_format($prixMenuTotal + $prixLivraison, 2, ',', ' ');
+          envoyerEmailNotification(
+              $user['email'],
+           "Confirmation de votre commande #$nouveauNumCommande - Vite & Gourmand",
+           "Bonjour {$user['prenom']},\n\nNous vous confirmons la prise en compte de votre commande #$nouveauNumCommande pour le $datePrestation à $heureLivraison.\nMenu : {$menuChoisi['titre']} ($nbPersonnes personnes)\nTotal TTC : $totalTtcMail €\n\nMerci de votre confiance,\nJulie & José"
+);
+            $succes = "Votre commande #$nouveauNumCommande a bien été enregistrée ! Un e-mail de confirmation vous a été envoyé.";
         } catch (Exception $e) {
             $pdo->rollBack();
             $erreur = "Une erreur technique est survenue lors de l'enregistrement.";
@@ -108,8 +141,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 require_once 'includes/header.php';
 ?>
-<!-- 4. Formulaire de commande et récapitulatif -->
-<main class="flex-grow-1 py-5">
+
+<!-- =========================================================================
+     4. FORMULAIRE DE COMMANDE & RÉCAPITULATIF FINANCIER EN TEMPS RÉEL
+     ========================================================================= -->
+<main id="contenu-principal" class="flex-grow-1 py-5">
   <div class="container">
     <h1 class="text-center text-bordeaux fw-bold mb-2">Finaliser votre commande</h1>
     <p class="text-center text-muted mb-5">Le tarif, la remise de 10 % et les frais de livraison se calculent automatiquement.</p>
@@ -125,9 +161,11 @@ require_once 'includes/header.php';
     <?php endif; ?>
 
     <div class="row g-4">
+      <!-- Colonne gauche : Formulaire -->
       <div class="col-lg-7">
         <div class="card border-0 shadow-sm p-4 bg-white">
           <form method="POST" action="commande.php">
+            <?= champCsrf() ?>
             <h2 class="h5 fw-bold text-bordeaux border-bottom pb-2 mb-3">1. Votre menu et vos convives</h2>
 
             <div class="mb-3">
@@ -199,7 +237,7 @@ require_once 'includes/header.php';
         </div>
       </div>
 
-      <!-- Récapitulatif financier temps réel -->
+      <!-- Colonne droite : Récapitulatif financier -->
       <div class="col-lg-5">
         <div class="card border-0 shadow-sm p-4 bg-white sticky-top" style="top: 20px;">
           <h2 class="h5 fw-bold text-bordeaux border-bottom pb-2 mb-3">Récapitulatif du tarif</h2>
@@ -228,7 +266,6 @@ require_once 'includes/header.php';
   </div>
 </main>
 
-<!-- 5. Transmission des menus MySQL au JavaScript -->
 <script>
   const catalogueMenus = <?= json_encode($menusPourJs, JSON_UNESCAPED_UNICODE) ?>;
 </script>

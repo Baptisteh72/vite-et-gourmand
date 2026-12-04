@@ -1,5 +1,7 @@
 use("vite_et_gourmand_nosql");
 
+db.statistiques_ventes.drop();
+
 db.statistiques_ventes.insertMany([
   {
     numero_commande: 101,
@@ -28,7 +30,7 @@ db.statistiques_ventes.insertMany([
     theme: "Classique",
     date_prestation: "2026-05-12",
     nombre_personne: 10,
-    chiffre_affaires: 261.00,
+    chiffre_affaires: 270.72,
     ville: "Mérignac"
   },
   {

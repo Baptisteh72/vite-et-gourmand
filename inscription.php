@@ -1,5 +1,6 @@
 <?php
 require_once 'config/database.php';
+require_once 'config/mailer.php';
 $pageTitle = "Inscription - Vite & Gourmand";
 $extraScript = "js/auth.js";
 
@@ -52,6 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'adresse' => $adresse
             ]);
 
+           envoyerEmailNotification(
+               $email,
+             "Bienvenue chez Vite & Gourmand !",
+            "Bonjour $prenom,\n\nVotre compte client Vite & Gourmand a bien été créé. Vous pouvez dès à présent commander nos menus traiteur en ligne.\n\nÀ très vite,\nJulie & José"
+            );
             $succes = "Inscription réussie ! Vous pouvez maintenant vous connecter avec votre compte.";
         }
     }
