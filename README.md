@@ -1,22 +1,23 @@
 
-🍽️ Vite & Gourmand — Application Web Traiteur (ECF DWWM)
+# 🍽️ Vite & Gourmand — Application Web Traiteur (ECF DWWM)
 
 Application web réalisée dans le cadre de l'Évaluation en Cours de Formation (ECF) pour le Titre Professionnel Développeur Web et Web Mobile (DWWM).
 Vite & Gourmand est une entreprise familiale de traiteur événementiel implantée à Bordeaux depuis 25 ans, dirigée par Julie et José. Ce projet digitalise la présentation de la maison, le catalogue de menus saisonniers filtrables dynamiquement en AJAX, la prise de commande sur-mesure avec calcul automatique des tarifs/remises/livraisons, ainsi que le pilotage métier par rôles (Visiteur, Client, Employé, Administrateur).
-• 🌐 Application déployée en ligne : https://vite-et-gourmand-bordeaux.alwaysdata.net/
-• 💻 Dépôt GitHub public : https://github.com/Baptisteh72/vite-et-gourmand
-• 📋 Tableau de gestion de projet (Trello) : https://trello.com/b/x0yV5WiP/ecf-vite-gourmand-gestion-de-projet
+- 🌐 Application déployée en ligne : https://vite-et-gourmand-bordeaux.alwaysdata.net/
+- 💻 Dépôt GitHub public : https://github.com/Baptisteh72/vite-et-gourmand
+- 📋 Tableau de gestion de projet (Trello) : https://trello.com/b/x0yV5WiP/ecf-vite-gourmand-gestion-de-projet
 
-🛠️ Stack Technique & Architecture
+## 🛠️ Stack Technique & Architecture
 
-• Front-end : HTML5 sémantique, CSS3 personnalisé (charte graphique Bordeaux & Or accessible RGAA 4.1), Bootstrap 5.3, JavaScript (ES6+) avec requêtes asynchrones Fetch / AJAX et calculs tarifaires en temps réel.
-• Back-end : PHP 8.2 structuré selon une architecture en couches (MVC / Repository / Service) avec PDO (requêtes préparées anti-injection SQL, hachage Bcrypt password_hash, jetons anti-CSRF, sessions sécurisées, notifications e-mail).
-• Base de données relationnelle (SQL) : MySQL 8.0 / MariaDB (13 tables normalisées dans /sql).
-• Base de données NoSQL : MongoDB (collection analytique statistiques_ventes avec pipeline d'agrégation pour le suivi du chiffre d'affaires dans /nosql).
-• Conteneurisation & Déploiement : Docker & Docker Compose (conteneurs PHP/Apache, MySQL et MongoDB) pour un environnement reproductible ; hébergement en production sur Alwaysdata (HTTPS Let's Encrypt) et MongoDB Atlas.
-• Gestion de versions : Git & GitHub avec workflow par branches et Pull Requests (feature/* → dev → main).
+- Front-end : HTML5 sémantique, CSS3 personnalisé (charte graphique Bordeaux & Or accessible RGAA 4.1), Bootstrap 5.3, JavaScript (ES6+) avec requêtes asynchrones Fetch / AJAX et calculs tarifaires en temps réel.
+- Back-end : PHP 8.2 structuré selon une architecture en couches (MVC / Repository / Service) avec PDO (requêtes préparées anti-injection SQL, hachage Bcrypt password_hash, jetons anti-CSRF, sessions sécurisées, notifications e-mail).
+- Base de données relationnelle (SQL) : MySQL 8.0 / MariaDB (13 tables normalisées dans /sql).
+- Base de données NoSQL : MongoDB (collection analytique statistiques_ventes avec pipeline d'agrégation pour le suivi du chiffre d'affaires dans /nosql).
+- Conteneurisation & Déploiement : Docker & Docker Compose (conteneurs PHP/Apache, MySQL et MongoDB) pour un environnement reproductible ; hébergement en production sur Alwaysdata (HTTPS Let's Encrypt) et MongoDB Atlas.
+- Gestion de versions : Git & GitHub avec workflow par branches et Pull Requests (feature/* → dev → main).
 
-📁 Structure du projet
+## 📁 Structure du projet
+```
 vite-et-gourmand/
 ├── api/
 │   └── menus.php             # Point d'entrée API JSON pour le filtrage dynamique AJAX
@@ -57,8 +58,9 @@ vite-et-gourmand/
 ├── Dockerfile                # Image PHP 8.2 Apache avec extensions pdo_mysql et mongodb
 ├── docker-compose.yml        # Orchestration des conteneurs web, MySQL et MongoDB
 └── README.md                 # Documentation d'installation et d'utilisation
+```
 
-🚀 Procédure d'installation et d'exécution
+## 🚀 Procédure d'installation et d'exécution
 
 
 Option A — Lancement rapide avec Docker (Recommandé)
@@ -81,10 +83,10 @@ git clone https://github.com/Baptisteh72/vite-et-gourmand.git
 cd vite-et-gourmand
 
 2. Créer et peupler la base de données MySQL :
-	• Ouvrez phpMyAdmin (http://localhost/phpmyadmin).
-	• Importez sql/schema.sql puis sql/seed.sql.
+	- Ouvrez phpMyAdmin (http://localhost/phpmyadmin).
+	- Importez sql/schema.sql puis sql/seed.sql.
 3. Configurer les variables d'environnement (.env) :
-	• Créez un fichier .env à la racine du projet (ignoré par Git via .gitignore) :env
+	- Créez un fichier .env à la racine du projet (ignoré par Git via .gitignore) :env
 DB_HOST=127.0.0.1
 DB_NAME=vite_et_gourmand
 DB_USER=root
@@ -106,8 +108,8 @@ Le jeu de données (`sql/seed.sql`) met à disposition plusieurs profils prêts 
 | **Utilisateur (Client 2)** | `test@gmail.fr` | `MotDePasse123!` | Passage de commande, suivi/annulation des commandes en attente, dépôt d'avis sur prestations terminées. |
 
 
-✅ Règles métier et sécurité implémentées
+## ✅ Règles métier et sécurité implémentées
 
-• Sécurité & RGPD : Mots de passe de 10 caractères minimum (majuscule, minuscule, chiffre, caractère spécial), hachage Bcrypt, protection CSRF (hash_equals), requêtes préparées PDO, isolation des secrets via .env + .htaccess, masquage des noms de famille sur les avis publics.
-• Tarification & Livraison : Remise automatique de 10 % à partir de +5 convives au-dessus du minimum requis ; livraison gratuite sur Bordeaux et 5,00 € + 0,59 €/km hors Bordeaux.
-• Cycle de vie des commandes : Suivi chronologique complet de En attente jusqu'à Terminée avec traçabilité en base (commande_historique) et notifications automatiques par e-mail.
+- Sécurité & RGPD : Mots de passe de 10 caractères minimum (majuscule, minuscule, chiffre, caractère spécial), hachage Bcrypt, protection CSRF (hash_equals), requêtes préparées PDO, isolation des secrets via .env + .htaccess, masquage des noms de famille sur les avis publics.
+- Tarification & Livraison : Remise automatique de 10 % à partir de +5 convives au-dessus du minimum requis ; livraison gratuite sur Bordeaux et 5,00 € + 0,59 €/km hors Bordeaux.
+- Cycle de vie des commandes : Suivi chronologique complet de En attente jusqu'à Terminée avec traçabilité en base (commande_historique) et notifications automatiques par e-mail.
