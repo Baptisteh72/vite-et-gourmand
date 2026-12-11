@@ -1,4 +1,7 @@
 <?php
+
+global $pdo;
+require_once __DIR__ . '/../config/database.php';
 // =========================================================================
 // 1. RÉCUPÉRATION DYNAMIQUE DES HORAIRES DEPUIS MYSQL
 // Permet d'afficher les 7 jours de la semaine à jour dès qu'un employé les modifie

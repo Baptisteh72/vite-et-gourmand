@@ -73,29 +73,30 @@ function afficherMenus(liste) {
 }
 
 // =========================================================================
-// 4. FILTRAGE MULTI-CRITÈRES SANS RECHARGEMENT DE PAGE
+// 4. FILTRAGE MULTI-CRITÈRES EN AJAX (FETCH VERS API JSON)
 // =========================================================================
-function filtrerMenus() {
-  const themeChoisi = filtreTheme.value;
-  const regimeChoisi = filtreRegime.value;
-  const prixMin = parseFloat(filtrePrixMin.value);
-  const prixMax = parseFloat(filtrePrixMax.value);
-  const persMax = parseInt(filtrePersonnes.value, 10);
+let menusData = [];
 
-  const resultats = menusData.filter((menu) => {
-    if (themeChoisi && menu.theme !== themeChoisi) return false;
-    if (regimeChoisi && menu.regime !== regimeChoisi) return false;
-    if (!isNaN(prixMin) && menu.prixParPersonne < prixMin) return false;
-    if (!isNaN(prixMax) && menu.prixParPersonne > prixMax) return false;
-    if (!isNaN(persMax) && menu.personnesMin > persMax) return false;
-    return true;
+async function filtrerMenus() {
+  const params = new URLSearchParams({
+    theme: filtreTheme.value,
+    regime: filtreRegime.value,
+    prix_min: filtrePrixMin.value,
+    prix_max: filtrePrixMax.value,
+    personnes: filtrePersonnes.value
   });
 
-  afficherMenus(resultats);
+  try {
+    const reponse = await fetch(`api/menus.php?${params.toString()}`);
+    if (!reponse.ok) throw new Error("Erreur réseau");
+    menusData = await reponse.json();
+    afficherMenus(menusData);
+  } catch (err) {
+    console.error("Erreur lors du chargement des menus :", err);
+  }
 }
-
 // =========================================================================
-// 5. MODALE DE DÉTAIL DU MENU AVEC PHOTO, CONDITIONS, PLATS & ALLERGÈNES
+// 4B. MODALE DE DÉTAIL DU MENU AVEC PHOTO, CONDITIONS, PLATS & ALLERGÈNES
 // =========================================================================
 function ouvrirDetailMenu(idMenu) {
   const menu = menusData.find((m) => m.id === idMenu);
@@ -136,7 +137,7 @@ function ouvrirDetailMenu(idMenu) {
 }
 
 // =========================================================================
-// 6. ÉCOUTEURS D'ÉVÉNEMENTS & INITIALISATION
+// 5. ÉCOUTEURS D'ÉVÉNEMENTS & CHARGEMENT INITIAL AJAX
 // =========================================================================
 [filtreTheme, filtreRegime, filtrePrixMin, filtrePrixMax, filtrePersonnes].forEach((champ) => {
   champ.addEventListener("input", filtrerMenus);
@@ -144,7 +145,8 @@ function ouvrirDetailMenu(idMenu) {
 
 btnReset.addEventListener("click", () => {
   document.getElementById("form-filtres").reset();
-  afficherMenus(menusData);
+  filtrerMenus();
 });
 
-afficherMenus(menusData);
+// Lancement immédiat au chargement de la page pour afficher les 4 menus
+filtrerMenus();
