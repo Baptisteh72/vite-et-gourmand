@@ -57,9 +57,6 @@ vite-et-gourmand/
 ├── Dockerfile                # Image PHP 8.2 Apache avec extensions pdo_mysql et mongodb
 ├── docker-compose.yml        # Orchestration des conteneurs web, MySQL et MongoDB
 └── README.md                 # Documentation d'installation et d'utilisation
-```
-
-
 
 🚀 Procédure d'installation et d'exécution
 
