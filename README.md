@@ -17,7 +17,6 @@ Vite & Gourmand est une entreprise familiale de traiteur événementiel implant�
 • Gestion de versions : Git & GitHub avec workflow par branches et Pull Requests (feature/* → dev → main).
 
 📁 Structure du projet
-
 vite-et-gourmand/
 ├── api/
 │   └── menus.php             # Point d'entrée API JSON pour le filtrage dynamique AJAX
@@ -70,10 +69,10 @@ Option A — Lancement rapide avec Docker (Recommandé)
 1. Cloner le dépôt :bash
 git clone https://github.com/Baptisteh72/vite-et-gourmand.git
 cd vite-et-gourmand
-Utilisez le code avec précaution.
+
 2. Démarrer les conteneurs (PHP 8.2, MySQL 8.0 et MongoDB 7.0) :bash
 docker compose up -d --build
-Utilisez le code avec précaution.
+
 Les scripts sql/schema.sql, sql/seed.sql et nosql/init.mongodb.js sont exécutés automatiquement au premier démarrage.
 3. Accéder à l'application :
 👉 http://localhost:8080/
@@ -83,7 +82,7 @@ Option B — Installation manuelle en local (WampServer / XAMPP / Laragon)
 1. Cloner le dépôt dans le répertoire web de votre serveur local (www/ ou htdocs/) :bash
 git clone https://github.com/Baptisteh72/vite-et-gourmand.git
 cd vite-et-gourmand
-Utilisez le code avec précaution.
+
 2. Créer et peupler la base de données MySQL :
 	• Ouvrez phpMyAdmin (http://localhost/phpmyadmin).
 	• Importez sql/schema.sql puis sql/seed.sql.
@@ -94,7 +93,7 @@ DB_NAME=vite_et_gourmand
 DB_USER=root
 DB_PASS=
 MONGODB_URI=mongodb://127.0.0.1:27017/
-Utilisez le code avec précaution.
+
 4. Lancer l'application :
 👉 http://localhost/vite-et-gourmand/
 
