@@ -49,15 +49,16 @@ vite-et-gourmand/
 │   ├── schema.sql            # Script SQL de création des 13 tables (MPD)
 │   └── seed.sql              # Jeu de données de test (rôles, comptes, menus, commandes, avis)
 ├── src/
-│   ├── Controller/           # Contrôleurs HTTP (MenuController, CommandeController...)
-│   ├── Repository/           # Accès aux données SQL (MenuRepository, CommandeRepository...)
-│   └── Service/              # Logique métier pure (TarifService...)
-├── views/                    # Gabarits d'affichage HTML purs (sans requêtes SQL)
+│   ├── Controller/           # Contrôleurs HTTP (Menu, Commande, Auth, Espace)
+│   ├── Repository/           # Accès aux données SQL (Menu, Commande, User, Avis)
+│   └── Service/              # Logique métier pure (TarifService)
+├── views/                    # Gabarits d'affichage HTML purs (accueil, menus, commande, espaces...)
 ├── .gitignore                # Exclusion des fichiers sensibles (.env) et temporaires
 ├── .htaccess                 # Protection serveur contre l'accès direct au fichier .env
 ├── Dockerfile                # Image PHP 8.2 Apache avec extensions pdo_mysql et mongodb
 ├── docker-compose.yml        # Orchestration des conteneurs web, MySQL et MongoDB
 └── README.md                 # Documentation d'installation et d'utilisation
+```
 
 
 
