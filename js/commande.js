@@ -1,10 +1,16 @@
-// 1. Sélection des éléments du formulaire
+// =========================================================================
+// 1. SÉLECTION DES ÉLÉMENTS DU FORMULAIRE
+// =========================================================================
+let catalogueMenus = [];
+
 const selectMenu = document.getElementById("select-menu");
 const inputPersonnes = document.getElementById("nb-personnes");
 const inputVille = document.getElementById("ville-livraison");
 const inputDistance = document.getElementById("distance-km");
 
-// 2. Mettre à jour le minimum de personnes quand on change de menu
+// =========================================================================
+// 2. MISE À JOUR DES CONTRAINTES LORS DU CHANGEMENT DE MENU
+// =========================================================================
 function mettreAJourContraintesMenu() {
   const menuActuel = catalogueMenus.find((m) => m.id === parseInt(selectMenu.value, 10));
   if (!menuActuel) return;
@@ -19,7 +25,9 @@ function mettreAJourContraintesMenu() {
   calculerTarifTotal();
 }
 
-// 3. Calculer en temps réel le tarif, la remise de 10 % et la livraison
+// =========================================================================
+// 3. CALCUL EN TEMPS RÉEL DU TARIF, DE LA REMISE 10 % ET DE LA LIVRAISON
+// =========================================================================
 function calculerTarifTotal() {
   const menuActuel = catalogueMenus.find((m) => m.id === parseInt(selectMenu.value, 10));
   if (!menuActuel) return;
@@ -54,17 +62,33 @@ function calculerTarifTotal() {
   const totalFinal = (sousTotal - montantRemise) + fraisLivraison;
 
   document.getElementById("recap-qte").textContent = qte;
-  document.getElementById("recap-pu").textContent = menuActuel.prixParPersonne;
+  document.getElementById("recap-pu").textContent = menuActuel.prixParPersonne.toFixed(2);
   document.getElementById("recap-sous-total").textContent = `${sousTotal.toFixed(2)} €`;
   document.getElementById("recap-remise").textContent = `- ${montantRemise.toFixed(2)} €`;
   document.getElementById("recap-livraison").textContent = fraisLivraison === 0 ? "Gratuite (0,00 €)" : `${fraisLivraison.toFixed(2)} €`;
   document.getElementById("recap-total").textContent = `${totalFinal.toFixed(2)} €`;
 }
 
-// 4. Écouteurs d'événements et lancement initial
+// =========================================================================
+// 4. CHARGEMENT INITIAL DU CATALOGUE EN AJAX (FETCH VERS API JSON)
+// =========================================================================
+async function initialiserCommandeAjax() {
+  try {
+    const reponse = await fetch("api/menus.php?en_stock=1");
+    if (!reponse.ok) throw new Error("Erreur réseau");
+    catalogueMenus = await reponse.json();
+    mettreAJourContraintesMenu();
+  } catch (err) {
+    console.error("Erreur lors du chargement des menus :", err);
+  }
+}
+
+// =========================================================================
+// 5. ÉCOUTEURS D'ÉVÉNEMENTS & LANCEMENT
+// =========================================================================
 selectMenu.addEventListener("change", mettreAJourContraintesMenu);
 inputPersonnes.addEventListener("input", calculerTarifTotal);
 inputVille.addEventListener("input", calculerTarifTotal);
 inputDistance.addEventListener("input", calculerTarifTotal);
 
-mettreAJourContraintesMenu();
+initialiserCommandeAjax();

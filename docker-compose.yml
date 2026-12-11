@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: vite_et_gourmand
+      DB_USER: root
+      DB_PASS: rootpassword
+      MONGODB_URI: mongodb://mongo:27017/
+    depends_on:
+      - db
+      - mongo
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: vite_et_gourmand
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+
+  mongo:
+    image: mongo:7.0
+    volumes:
+      - ./nosql/init.mongodb.js:/docker-entrypoint-initdb.d/init.mongodb.js
